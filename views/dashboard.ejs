@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="<%= metaDescription %>" />
+    <title><%= title %></title>
+    <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+    <header class="topbar">
+        <div class="container nav-row">
+            <a class="brand" href="/"> Chesshub</a>
+            <nav class="nav-links">
+                <a href="/">Поиск игроков</a>
+                <form action="/logout" method="POST" class="inline-form">
+                    <button type="submit" class="btn btn-outline">Выйти</button>
+                </form>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container main-content">
+        <h1>Личный кабинет: <%= currentUser.username %></h1>
+
+        <section class="card">
+            <h2>Добавить заметку или игрока</h2>
+            <% if (error) { %>
+                <div class="alert alert-error"><%= error %></div>
+                <% } %>
+                <form action="/dashboard/save" method="POST" class="stack-form">
+                    <label>
+                        Ник шахматиста
+                        <input type="text" name="chess_username" placeholder="Например. MagnusCarlsen" required />
+                    </label>
+                    <label>
+                        Заметка / разбор дебюта
+                        <textarea name="note" rows="3" placeholder="Например. Сицилианская защита, проверить вариант 6.Bg5" required></textarea>
+                    </label>
+                    <button type="submit" class="btn btn-primary">Сохранить</button>
+                </form>
+        </section>
+    </main>
+</body>
+</html>

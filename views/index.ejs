@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="<%= metaDescription %>" />
+    <title><%= title %></title>
+    <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+<header class="topbar">
+    <div class="container nav-row">
+        <a class="brand" href="/">ChessHub</a>
+        <nav class="nav-links" aria-label="Основная навигация">
+            <a href="/">Поиск игроков</a>
+            <% if (currentUser) { %>
+                <a href="/dashboard">Кабинет (<%= currentUser.username %>)</a>
+                <form action="/logout" method="POST" class="inline-form">
+                    <button type="submit" class="btn btn-outline">Выйти</button>
+                </form>
+            <% } else { %>
+                <a href="/login">Войти</a>
+                <a href="/register" class="btn btn-primary">Регистрация</a>
+            <% } %>
+        </nav>
+    </div>
+</header>
+
+<main class="container main-content">
+    <section class="hero">
+        <h1>Аналитика шахматистов и дневник партий</h1>
+        <p>Введите ник игрока с Chess.com — сервер запросит актуальные рейтинги Rapid, Blitz и Bullet.</p>
+
+        <form action="/" method="GET" class="search-box">
+            <label for="player-input" class="sr-only">Ник игрока</label>
+            <input
+                id="player-input"
+                type="text"
+                name="player"
+                value="<%= searchedQuery %>"
+                placeholder="Например: MagnusCarlsen, SaraBlackPanther, Javokhir_Sindarov"
+                required
+            />
+            <button type="submit" class="btn btn-primary">Найти</button>
+        </form>
+    </section>
+
+    <% if (errorMessage) { %>
+        <div class="alert alert-error"><%= errorMessage %></div>
+    <% } %>
+
+    <% if (playerData) { %>
+        <article class="player-card">
+            <div class="player-header">
+                <% if (playerData.avatar) { %>
+                    <img src="<%= playerData.avatar %>" alt="Аватар <%= playerData.username %>" class="avatar" />
+                <% } %>
+                <div>
+                    <h2><%= playerData.name %> <span class="muted">(@<%= playerData.username %>)</span></h2>
+                    <p class="muted">Страна: <%= playerData.country %> · Статус: <%= playerData.status %></p>
+                </div>
+            </div>
+
+            <div class="ratings-grid">
+                <div class="rating-box">
+                    <span class="rating-label">Rapid</span>
+                    <strong class="rating-value"><%= playerData.rapid %></strong>
+                </div>
+                <div class="rating-box">
+                    <span class="rating-label">Blitz</span>
+                    <strong class="rating-value"><%= playerData.blitz %></strong>
+                </div>
+                <div class="rating-box">
+                    <span class="rating-label">Bullet</span>
+                    <strong class="rating-value"><%= playerData.bullet %></strong>
+                </div>
+            </div>
+        </article>
+    <% } %>
+</main>
+
+<footer class="footer">
+    <div class="container">
+        <p>ChessHub · Учебный веб-портал (TSI, UFCE4W0-3--2)</p>
+    </div>
+</footer>
+</body>
+</html>
